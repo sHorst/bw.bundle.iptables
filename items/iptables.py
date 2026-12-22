@@ -37,6 +37,7 @@ allowed_keys = {
     'src_port_range': '-m multiport --sports {}',
     'icmp-type': '-m icmp --icmp-type {}',
     'icmpv6-type': '-p icmpv6 --icmpv6-type {}',
+    'match-set': '-m set --match-set {}',  # needs set and direction <set> (src|dst)
     'mark': '-m mark --mark {}',
     'comment': '-m comment --comment {}',
     'custom': '{}',

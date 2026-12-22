@@ -5,6 +5,7 @@ if node.has_bundle("apt"):
         'apt': {
             'packages': {
                 'iptables': {'installed': True},
+                'ipset': {'installed': True},
             }
         }
     }

@@ -1,5 +1,10 @@
 #!/bin/bash -eu
 
+# load all ipset rules
+for file in /etc/network/ipset.*.rules; do
+    cat $file | ipset-restore
+done
+
 # load all iptables rules
 for file in /etc/network/iptables.*.rules; do
     cat $file | iptables-restore

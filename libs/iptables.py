@@ -29,6 +29,7 @@ allowed_keys = {
     'src_port_range': '-m multiport --sports {}',
     'icmp-type': '-m icmp --icmp-type {}',
     'icmpv6-type': '-p icmpv6 --icmpv6-type {}',
+    'match-set': '-m set --match-set {}',  # needs set and direction <set> (src|dst)
     'mark': '-m mark --mark {}',
     'comment': '-m comment --comment {}',
     'custom': '{}',
@@ -95,8 +96,11 @@ def drop():
     return IptablesRule(jump='DROP')
 
 
-def log():
-    return IptablesRule(jump='LOG')
+def log(log_prefix = None):
+    j = 'LOG'
+    if log_prefix is not None:
+        j += f' --log-prefix "{log_prefix}"'
+    return IptablesRule(jump=j)
 
 
 def jump(jump):
@@ -295,6 +299,13 @@ class IptablesRule(dict):
 
     def version(self, version):
         self['version'] = int(version)
+        return self
+
+    def match_set(self, set_name, direction):
+        if direction not in ('src', 'dst'):
+            raise ValueError('direction can only be src or dst')
+
+        self['match-set'] = f'{set_name} {direction}'
         return self
 
     # custom

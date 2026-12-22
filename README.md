@@ -35,6 +35,21 @@ Demo Metadata
         {'chain': 'INPUT', 'table': 'filter', 'input': 'eth0', 'port': '80', 'jump': 'ACCEPT'},
         {'chain': 'INPUT', 'table': 'filter', 'input': 'eth0', 'port': '443', 'jump': 'ACCEPT'},
     ],
+    # TODO: implement ipset as written here!!
+    'ipsets': {
+        'setname': {
+            'config': {
+                'type': 'hash:net',
+                'version': 4,
+                'hashsize': 1024,
+                'maxelem': 65536,
+                'timeout': 86400,
+                'bucketsize': 12,
+                'initval': 0x536ecde5,
+            },
+            'nets': [],
+        },
+    },
     'ignored': {
         'chains': [
             {'table': 'filter', 'chain': 'MY_CUSTOM_CHAIN'},
@@ -75,3 +90,8 @@ def add_iptables_rule(metadata):
         
     return iptables_rules
 ```
+
+TODO
+----
+
+implement ipset as defined here

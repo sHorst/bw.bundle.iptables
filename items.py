@@ -1,3 +1,6 @@
+global node
+global repo
+
 IP_V4 = 4
 IP_V6 = 6
 IP_V4_AND_6 = 46
