@@ -139,6 +139,7 @@ def convert_to_iptables_rule(old):
     if isinstance(old, IptablesRule):
         return old
     new = IptablesRule()
+    new.prio(old.pop('prio', 50))
 
     for key, value in old.items():
         new[key] = value
@@ -155,6 +156,7 @@ class IptablesRule(dict):
         self.prio_value = 50
 
         if isinstance(jump, dict):
+            self.prio_value = jump.pop('prio', 50)
             for k, v in jump.items():
                 self[k] = v
         else:
@@ -337,6 +339,7 @@ class IptablesRule(dict):
 
     def prio(self, prio):
         self.prio_value = prio
+        self['prio'] = prio
 
         return self
 

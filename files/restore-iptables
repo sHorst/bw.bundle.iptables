@@ -2,7 +2,7 @@
 
 # load all ipset rules
 for file in /etc/network/ipset.*.rules; do
-    cat $file | ipset-restore
+    cat $file | ipset restore
 done
 
 # load all iptables rules
