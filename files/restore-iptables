@@ -2,22 +2,22 @@
 
 # load all ipset rules
 for file in /etc/network/ipset.*.rules; do
-    cat $file | ipset restore
+    cat $file | ipset restore || true
 done
 
 # load all iptables rules
 for file in /etc/network/iptables.*.rules; do
-    cat $file | iptables-restore
+    cat $file | iptables-restore || true
 done
 
 # load all ip6tables rules
 for file in /etc/network/ip6tables.*.rules; do
-    cat $file | ip6tables-restore
+    cat $file | ip6tables-restore || true
 done
 
 # Reload sysctl stuff the way ubuntu does it
 # (One could also do a "service procps restart" but I don't know what
 # the ubuntu people will do to this file in the future ...)
-cat /etc/sysctl.d/*.conf /etc/sysctl.conf | sysctl -e -p -
+cat /etc/sysctl.d/*.conf /etc/sysctl.conf | sysctl -e -p - || true
 
 exit 0
